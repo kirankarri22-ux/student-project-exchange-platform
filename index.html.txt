@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Exchange Hub</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* --- 1. Global Styles and Variables --- */
+        :root {
+            --primary-teal: #17a2b8; /* Main Accent Color */
+            --light-gray: #f8f9fa;
+            --dark-gray: #343a40;
+            --white: #ffffff;
+            --green-tag: #28a745;
+            --orange-tag: #ffc107;
+            --blue-tag: #007bff;
+            --spacing: 20px;
+            --subtle-pattern-color: #e9ecef; /* Color for background patterns */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif; 
+            line-height: 1.6;
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            /* NEW: Subtle dot grid background */
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle fill='%23e9ecef' cx='10' cy='10' r='1'/%3E%3C/svg%3E");
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing);
+        }
+
+        /* --- 2. Header and Navigation --- */
+        .header {
+            background-color: var(--white);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* --- Minimalistic Logo Design --- */
+        .logo {
+            font-size: 1.5em;
+            color: var(--dark-gray);
+            display: flex; 
+            align-items: center;
+            gap: 10px; 
+            font-weight: 700; 
+            letter-spacing: -0.5px; 
+        }
+
+        .logo-accent {
+            display: block;
+            width: 5px; 
+            height: 1.5em; 
+            background-color: var(--primary-teal);
+            border-radius: 2px;
+            transform: skewX(-10deg); 
+            box-shadow: 1px 1px 3px rgba(23, 162, 184, 0.5); 
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            margin-left: var(--spacing);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-teal);
+        }
+
+        /* --- 3. 3D CTA Button Styles --- */
+        .cta-button {
+            background-color: var(--primary-teal);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px; 
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 0 0 #0f6c7c; 
+            transform: translateY(0);
+        }
+
+        .cta-button:hover {
+            background-color: #117a8b;
+            box-shadow: 0 6px 0 0 #0f6c7c; 
+            transform: translateY(-2px); 
+        }
+
+        .cta-button:active {
+            background-color: #117a8b;
+            box-shadow: 0 2px 0 0 #0f6c7c; 
+            transform: translateY(2px); 
+        }
+        
+        #generateDetailsBtn {
+            background-color: #3f51b5 !important;
+            box-shadow: 0 4px 0 0 #2b398f !important;
+        }
+        #generateDetailsBtn:hover {
+            background-color: #3545a1 !important;
+            box-shadow: 0 6px 0 0 #2b398f !important;
+        }
+        #generateDetailsBtn:active {
+            background-color: #3545a1 !important;
+            box-shadow: 0 2px 0 0 #2b398f !important;
+        }
+
+        /* --- 4. Hero Section and Search --- */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+            background-color: rgba(255, 255, 255, 0.7); /* Make it slightly transparent to show body bg */
+            border-bottom: 1px solid #e9ecef;
+            /* NEW: Subtle diagonal lines background */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M-1,1 l2,-2 M0,10 l10,-10 M9,11 l2,-2' stroke='%23e9ecef' stroke-width='1'/%3E%3C/svg%3E");
+            backdrop-filter: blur(2px);
+        }
+
+        .hero-title {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: var(--primary-teal);
+        }
+
+        .hero-subhead {
+            font-size: 1.2em;
+            color: #6c757d;
+            margin-bottom: 30px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 25px;
+            padding: 10px 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-bar i {
+            color: var(--dark-gray);
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+
+        .search-bar input {
+            flex-grow: 1;
+            border: none;
+            outline: none;
+            font-size: 1em;
+            padding: 5px 0;
+            background-color: transparent;
+        }
+
+        /* --- 5. Filters --- */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--white);
+            color: var(--dark-gray);
+            border: 1px solid #ced4da;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); 
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-teal);
+            color: var(--primary-teal);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1); 
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-teal);
+            color: var(--white);
+            border-color: var(--primary-teal);
+            box-shadow: 0 2px 5px rgba(23, 162, 184, 0.3);
+        }
+
+        .filter-btn.active:active {
+            transform: translateY(1px); 
+            box-shadow: 0 1px 3px rgba(23, 162, 184, 0.4);
+        }
+
+
+        /* --- 6. Project Grid and Cards --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding-bottom: 60px;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .project-card {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            perspective: 1000px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: rotateX(1deg) rotateY(2deg) scale(1.02);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--white);
+            transition: transform 0.2s;
+        }
+        
+        .tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .completed-tag { background-color: var(--green-tag); }
+        .incomplete-tag { background-color: var(--orange-tag); }
+        .idea-tag { background-color: var(--blue-tag); }
+
+        .project-title {
+            font-size: 1.3em;
+            color: var(--dark-gray);
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: #6c757d;
+            margin-bottom: 15px;
+            flex-grow: 1; 
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .card-footer span {
+            font-size: 0.9em;
+            color: #495057;
+        }
+
+        .view-details {
+            color: var(--primary-teal);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9em;
+            cursor: pointer; 
+        }
+
+        .view-details i {
+            margin-right: 5px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- 7. Modal Styles --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.95);
+            transition: transform 0.3s ease-out;
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            color: #adb5bd;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: var(--dark-gray);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #495057;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-teal);
+            box-shadow: 0 0 0 0.2rem rgba(23, 162, 184, 0.25);
+        }
+
+        .post-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .detail-author {
+            color: #6c757d;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+        .detail-link-btn {
+            background-color: var(--green-tag) !important;
+            box-shadow: 0 4px 0 0 #1b7a30 !important;
+            margin-top: 20px;
+            text-align: center;
+            display: block;
+            text-decoration: none;
+        }
+
+        /* --- 8. Media Queries for Responsiveness --- */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none; 
+            }
+            .nav-content {
+                justify-content: center;
+                gap: 20px;
+            }
+            .header {
+                text-align: center;
+            }
+            .project-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header {
+                padding: 10px 0;
+            }
+            .nav-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .logo {
+                font-size: 1.3em;
+            }
+            .hero-title {
+                font-size: 2em;
+            }
+            .hero-subhead {
+                font-size: 1em;
+            }
+            .search-bar {
+                padding: 8px 15px;
+            }
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-btn {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container nav-content">
+            <h1 class="logo">
+                <span class="logo-accent"></span>
+                Project Exchange Hub
+            </h1>
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Completed</a>
+                <a href="#">Incomplete</a>
+                <a href="#">Ideas</a>
+            </nav>
+            <button id="submitBtn" class="cta-button">
+                <i class="fas fa-upload"></i> Submit Project
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2 class="hero-title">Share. Discover. Collaborate.</h2>
+            <p class="hero-subhead">Find inspiration or share your progress with the student community.</p>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search projects by title, keyword, or topic...">
+            </div>
+        </section>
+
+        <section class="filters">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+            <button class="filter-btn" data-filter="incomplete">Incomplete</button>
+            <button class="filter-btn" data-filter="idea">Ideas</button>
+        </section>
+
+        <section id="projectGrid" class="project-grid">
+            <div class="project-card" 
+                 data-category="completed" 
+                 data-title="E-commerce Backend API"
+                 data-description="A robust and secure RESTful API built with Python and the Django framework, designed to handle product catalog, user authentication, and order processing for a small online store."
+                 data-author="Alex K."
+                 data-link="https://github.com/alexk/ecommerce-api">
+                <span class="tag completed-tag">Completed</span>
+                <h3 class="project-title">E-commerce Backend API</h3>
+                <p>Robust, secure API built with Python/Django for a small online store.</p>
+                <div class="card-footer">
+                    <span>Author: Alex K.</span>
+                    <a class="view-details"><i class="fas fa-link"></i> View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" 
+                 data-category="incomplete" 
+                 data-title="Gesture Control Mouse"
+                 data-description="An in-progress project using OpenCV and Python to track hand movements captured by a webcam, translating them into mouse and keyboard inputs for basic computer control."
+                 data-author="Ben S."
+                 data-link="https://github.com/bens/gesture-mouse-wip">
+                <span class="tag incomplete-tag">Incomplete</span>
+                <h3 class="project-title">Gesture Control Mouse</h3>
+                <p>Work-in-progress on using computer vision (OpenCV) for mouse control.</p>
+                <div class="card-footer">
+                    <span>Author: Ben S.</span>
+                    <a class="view-details"><i class="fas fa-link"></i> View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" 
+                 data-category="idea" 
+                 data-title="Smart Campus Navigation App"
+                 data-description="A concept for an Augmented Reality (AR) mobile application built with React Native and ARKit/ARCore. It aims to overlay directions and building information onto the user's real-world view to help new students navigate campus."
+                 data-author="Chloe L."
+                 data-link="https://github.com/chloel/ar-campus-nav">
+                <span class="tag idea-tag">Idea</span>
+                <h3 class="project-title">Smart Campus Navigation App</h3>
+                <p>A concept for an AR-based mobile app to help new students navigate campus.</p>
+                <div class="card-footer">
+                    <span>Author: Chloe L.</span>
+                    <a class="view-details"><i class="fas fa-link"></i> View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" 
+                 data-category="completed" 
+                 data-title="Stock Ticker Data Visualizer"
+                 data-description="A single-page web application that fetches real-time stock data from a public financial API and renders interactive time-series charts using the D3.js library for visualization."
+                 data-author="David M."
+                 data-link="https://github.com/davidm/d3-stock-ticker">
+                <span class="tag completed-tag">Completed</span>
+                <h3 class="project-title">Stock Ticker Data Visualizer</h3>
+                <p>Real-time data visualization of stock prices using D3.js and a public API.</p>
+                <div class="card-footer">
+                    <span>Author: David M.</span>
+                    <a class="view-details"><i class="fas fa-link"></i> View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" 
+                 data-category="incomplete" 
+                 data-title="AI Chatbot for Study Groups"
+                 data-description="A conversational AI chatbot being trained using a custom knowledge base derived from university course materials. The goal is to answer common questions and facilitate review sessions for students."
+                 data-author="Eva G."
+                 data-link="https://github.com/evag/study-group-chatbot">
+                <span class="tag incomplete-tag">Incomplete</span>
+                <h3 class="project-title">AI Chatbot for Study Groups</h3>
+                <p>Training an NLP model to answer common questions for a specific university course.</p>
+                <div class="card-footer">
+                    <span>Author: Eva G.</span>
+                    <a class="view-details"><i class="fas fa-link"></i> View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" 
+                 data-category="idea" 
+                 data-title="Decentralized Voting System"
+                 data-description="A conceptual project exploring the use of a private blockchain ledger to create a transparent, tamper-proof, and secure digital voting system for student body elections."
+                 data-author="Frank P."
+                 data-link="https://github.com/frankp/blockchain-voting">
+                <span class="tag idea-tag">Idea</span>
+                <h3 class="project-title">Decentralized Voting System</h3>
+                <p>A blockchain-based system concept to ensure tamper-proof student body elections.</p>
+                <div class="card-footer">
+                    <span>Author: Frank P.</span>
+                    <a class="view-details"><i class="fas fa-link"></i> View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" 
+                 data-category="completed" 
+                 data-title="Personal Portfolio Website"
+                 data-description="A fully responsive, custom-designed personal website showcasing development skills, built using modern HTML5, CSS3, and vanilla JavaScript for high performance."
+                 data-author="Grace T."
+                 data-link="https://github.com/gracet/portfolio-site">
+                <span class="tag completed-tag">Completed</span>
+                <h3 class="project-title">Personal Portfolio Website</h3>
+                <p>Fully responsive, custom-designed personal website showcasing development skills.</p>
+                <div class="card-footer">
+                    <span>Author: Grace T.</span>
+                    <a class="view-details"><i class="fas fa-link"></i> View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" 
+                 data-category="incomplete" 
+                 data-title="IoT Home Security Monitor"
+                 data-description="An effort to set up a Raspberry Pi with various sensors (motion, temperature) and integrate them with a simple, browser-based web dashboard built with Node.js for real-time monitoring."
+                 data-author="Henry V."
+                 data-link="https://github.com/henryv/iot-monitor">
+                <span class="tag incomplete-tag">Incomplete</span>
+                <h3 class="project-title">IoT Home Security Monitor</h3>
+                <p>Setting up a Raspberry Pi with sensors and a web dashboard for monitoring.</p>
+                <div class="card-footer">
+                    <span>Author: Henry V.</span>
+                    <a class="view-details"><i class="fas fa-link"></i> View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" 
+                 data-category="idea" 
+                 data-title="Sustainable Energy Optimization Tool"
+                 data-description="A machine learning model idea using Python and scikit-learn to predict optimal solar panel orientation and energy output based on local weather, time of year, and historical data."
+                 data-author="Ivy J."
+                 data-link="https://github.com/ivyJ/solar-optimization">
+                <span class="tag idea-tag">Idea</span>
+                <h3 class="project-title">Sustainable Energy Optimization Tool</h3>
+                <p>A machine learning model idea to predict optimal solar panel orientation based on local weather.</p>
+                <div class="card-footer">
+                    <span>Author: Ivy J.</span>
+                    <a class="view-details"><i class="fas fa-link"></i> View Project</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="projectModal" class="modal-overlay">
+        <div class="modal-content" id="submissionModalContent">
+            <div class="modal-header">
+                <h2>Submit Your Project</h2>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </div>
+            <form id="submissionForm" class="submission-form">
+                <div class="form-group">
+                    <label for="title">Project Title</label>
+                    <input type="text" id="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="completed">Completed</option>
+                        <option value="incomplete">Incomplete</option>
+                        <option value="idea">Idea</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="4" required></textarea>
+                </div>
+                <div class="form-group" style="margin-top: -5px;">
+                    <button type="button" id="generateDetailsBtn" class="cta-button" style="width: 100%;">
+                        <i class="fas fa-wand-magic-sparkles"></i> ✨ Enhance Idea Details
+                    </button>
+                    <div id="loadingIndicator" style="margin-top: 10px; color: var(--primary-teal); font-style: italic; display: none; text-align: center;">
+                        <i class="fas fa-spinner fa-spin"></i> Generating detailed description...
+                    </div>
+                    <div id="geminiOutput" style="margin-top: 15px;"></div>
+                </div>
+                <div class="form-group">
+                    <label for="link">Repository Link (GitHub, Drive, etc.)</label>
+                    <input type="url" id="link" placeholder="https://github.com/..." required>
+                </div>
+                <div class="form-group">
+                    <label for="author">Your Name</label>
+                    <input type="text" id="author" required>
+                </div>
+                <button type="submit" class="cta-button post-btn">Post Project</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="detailModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="detailTitle"></h2>
+                <button id="closeDetailModal" class="close-btn">&times;</button>
+            </div>
+            <p id="detailAuthor" class="detail-author"></p>
+            <div id="detailTagContainer"></div>
+            <p id="detailDescription" style="white-space: pre-wrap;"></p>
+            <a id="detailLink" target="_blank" class="cta-button detail-link-btn">
+                <i class="fas fa-external-link-alt"></i> Go to Repository
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Global variables for API setup
+        const apiKey = ""; 
+        const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent";
+
+        async function fetchWithExponentialBackoff(url, options, maxRetries = 5) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status === 429) {
+                        throw new Error("Rate limit exceeded (429)");
+                    }
+                    if (!response.ok) {
+                        const errorBody = await response.text();
+                        throw new Error(`API Error ${response.status}: ${errorBody}`);
+                    }
+                    return response;
+                } catch (error) {
+                    if (i === maxRetries - 1) {
+                        console.error("Max retries reached. Failing request:", error);
+                        throw error;
+                    }
+                    const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+        }
+
+        async function generateProjectDetails(title, description) {
+            const systemPrompt = "You are a highly creative and detail-oriented student project advisor. Based on the provided project title and brief description, expand on the idea to create a compelling, structured, and detailed project plan. Focus on identifying key features, suggesting relevant technologies (language/frameworks), and outlining 3 initial implementation steps (milestones). Format the output using Markdown headings and bullet points. Do not include any introductory or concluding sentences outside of the structured sections.";
+            const userQuery = `Project Title: ${title}\nInitial Description: ${description}`;
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+            const fetchOptions = {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            };
+
+            try {
+                const response = await fetchWithExponentialBackoff(`${apiUrl}?key=${apiKey}`, fetchOptions);
+                const result = await response.json();
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!text) {
+                    throw new Error("Gemini API response was empty or malformed.");
+                }
+                return text;
+            } catch (error) {
+                console.error("Gemini API call failed:", error);
+                throw new Error("Could not generate details. Please check the console for errors.");
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const submitBtn = document.getElementById('submitBtn');
+            const projectModal = document.getElementById('projectModal');
+            const closeModalBtn = document.getElementById('closeModal');
+            const submissionForm = document.getElementById('submissionForm');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+            const searchInput = document.getElementById('searchInput'); 
+            const generateDetailsBtn = document.getElementById('generateDetailsBtn');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const projectTitleInput = document.getElementById('title');
+            const projectDescTextarea = document.getElementById('description');
+            const projectCategorySelect = document.getElementById('category');
+            const geminiOutputDiv = document.getElementById('geminiOutput');
+            const detailModal = document.getElementById('detailModal');
+            const closeDetailModalBtn = document.getElementById('closeDetailModal');
+            const detailTitle = document.getElementById('detailTitle');
+            const detailAuthor = document.getElementById('detailAuthor');
+            const detailTagContainer = document.getElementById('detailTagContainer');
+            const detailDescription = document.getElementById('detailDescription');
+            const detailLink = document.getElementById('detailLink');
+
+            function displayMessage(text, type) {
+                const msgBox = document.createElement('div');
+                msgBox.textContent = text;
+                msgBox.style.cssText = `
+                    position: fixed; top: 20px; right: 20px; padding: 15px 25px; 
+                    border-radius: 8px; color: white; z-index: 2000; font-weight: bold;
+                    background-color: ${type === 'success' ? '#28a745' : '#dc3545'};
+                    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+                    transition: opacity 0.3s ease-in-out;
+                `;
+                document.body.appendChild(msgBox);
+
+                setTimeout(() => {
+                    msgBox.style.opacity = '0';
+                    msgBox.addEventListener('transitionend', () => msgBox.remove());
+                }, 3000);
+            }
+
+            submitBtn.addEventListener('click', () => {
+                projectModal.classList.add('active'); 
+                geminiOutputDiv.innerHTML = ''; 
+                document.getElementById('submissionModalContent').style.display = 'block';
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                projectModal.classList.remove('active');
+            });
+
+            projectModal.addEventListener('click', (e) => {
+                if (e.target === projectModal) {
+                    projectModal.classList.remove('active');
+                }
+            });
+
+            submissionForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                displayMessage('Project submitted successfully! Thank you for sharing.', 'success'); 
+                submissionForm.reset();
+                projectModal.classList.remove('active');
+            });
+            
+            closeDetailModalBtn.addEventListener('click', () => {
+                detailModal.classList.remove('active');
+            });
+
+            detailModal.addEventListener('click', (e) => {
+                if (e.target === detailModal) {
+                    detailModal.classList.remove('active');
+                }
+            });
+            
+            projectCards.forEach(card => {
+                const viewDetailsLink = card.querySelector('.view-details');
+                viewDetailsLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    const title = card.getAttribute('data-title');
+                    const author = card.getAttribute('data-author');
+                    const description = card.getAttribute('data-description');
+                    const category = card.getAttribute('data-category');
+                    const link = card.getAttribute('data-link');
+
+                    detailTitle.textContent = title;
+                    detailAuthor.textContent = `Posted by: ${author}`;
+                    detailDescription.textContent = description;
+                    detailLink.href = link;
+                    
+                    let tagClass = '';
+                    if (category === 'completed') tagClass = 'completed-tag';
+                    else if (category === 'incomplete') tagClass = 'incomplete-tag';
+                    else if (category === 'idea') tagClass = 'idea-tag';
+
+                    detailTagContainer.innerHTML = `<span class="tag ${tagClass}" style="margin-bottom: 0;">${category.charAt(0).toUpperCase() + category.slice(1)}</span>`;
+
+                    detailModal.classList.add('active');
+                });
+            });
+
+            function updateProjectDisplay() {
+                const activeFilterElement = document.querySelector('.filter-btn.active');
+                const activeFilter = activeFilterElement ? activeFilterElement.getAttribute('data-filter') : 'all';
+                const searchTerm = searchInput.value.toLowerCase();
+
+                projectCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    const title = card.getAttribute('data-title').toLowerCase();
+                    const description = card.getAttribute('data-description').toLowerCase();
+
+                    const matchesFilter = activeFilter === 'all' || cardCategory === activeFilter;
+                    const matchesSearch = searchTerm === '' || title.includes(searchTerm) || description.includes(searchTerm);
+
+                    if (matchesFilter && matchesSearch) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            }
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    updateProjectDisplay();
+                });
+            });
+
+            searchInput.addEventListener('keyup', updateProjectDisplay);
+            
+            updateProjectDisplay();
+
+            generateDetailsBtn.addEventListener('click', async () => {
+                const title = projectTitleInput.value.trim();
+                const description = projectDescTextarea.value.trim();
+
+                if (title.length < 5 || description.length < 10) {
+                    displayMessage("Please enter a longer Title (min 5 characters) and Description (min 10 characters) before enhancing.", 'error');
+                    return;
+                }
+                
+                if (projectCategorySelect.value !== 'idea') {
+                    displayMessage("The 'Enhance Idea Details' feature works best for **Idea** projects.", 'error');
+                }
+
+                generateDetailsBtn.disabled = true;
+                loadingIndicator.style.display = 'block';
+                geminiOutputDiv.innerHTML = '';
+
+                try {
+                    const generatedText = await generateProjectDetails(title, description);
+                    
+                    const formattedHtml = generatedText
+                        .replace(/###\s(.*?)\n/g, '<h4 style="margin-top: 15px; margin-bottom: 5px; font-size: 1.1em; color: #495057;">$1</h4>')
+                        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') 
+                        .replace(/^-/gm, '•') 
+                        .replace(/\n/g, '<br>');
+
+                    geminiOutputDiv.innerHTML = `
+                        <h4 style="color: var(--primary-teal); margin-bottom: 10px; border-top: 1px dashed #ced4da; padding-top: 15px;">✨ AI-Generated Project Enhancement:</h4>
+                        <div style="background-color: var(--light-gray); padding: 15px; border-radius: 4px; border: 1px solid #e9ecef; font-size: 0.95em;">
+                            ${formattedHtml}
+                        </div>
+                        <button type="button" id="applyDetailsBtn" class="cta-button" style="width: 100%; margin-top: 15px; background-color: var(--green-tag); box-shadow: 0 4px 0 0 #1b7a30;">Apply Generated Details</button>
+                    `;
+
+                    const applyBtn = document.getElementById('applyDetailsBtn');
+                    
+                    const applyBtnStyles = (transformY, boxShadow) => {
+                        applyBtn.style.transition = 'all 0.15s ease';
+                        applyBtn.style.backgroundColor = '#218838'; 
+                        applyBtn.style.boxShadow = boxShadow;
+                        applyBtn.style.transform = transformY;
+                    };
+
+                    applyBtn.addEventListener('mouseover', () => applyBtnStyles('translateY(-2px)', '0 6px 0 0 #1b7a30'));
+                    applyBtn.addEventListener('mouseout', () => applyBtnStyles('translateY(0)', '0 4px 0 0 #1b7a30'));
+                    applyBtn.addEventListener('mousedown', () => applyBtnStyles('translateY(2px)', '0 2px 0 0 #1b7a30'));
+                    applyBtn.addEventListener('mouseup', () => applyBtnStyles('translateY(0)', '0 4px 0 0 #1b7a30'));
+
+                    applyBtn.addEventListener('click', () => {
+                        projectDescTextarea.value = description + "\n\n---\n" + generatedText;
+                        geminiOutputDiv.innerHTML = ''; 
+                        displayMessage("Generated details appended to description!", 'success');
+                    });
+
+                } catch (error) {
+                    geminiOutputDiv.innerHTML = `<p style="color: #dc3545; text-align: center;">Error: Could not connect to the API. Please ensure your network is working or try again later.</p>`;
+                    console.error(error);
+                } finally {
+                    generateDetailsBtn.disabled = false;
+                    loadingIndicator.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
